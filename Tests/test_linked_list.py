@@ -1,5 +1,7 @@
 """Contains Tests for the LinkedList class"""
+import io
 from unittest import TestCase
+from unittest.mock import patch
 from LinkedList import LinkedList, Node
 
 
@@ -37,3 +39,8 @@ class TestLinkedList(TestCase):
 
     def test_length(self):
         self.assertEqual(self.linked_list.length, 1)
+
+    def test_print_list(self):
+        with patch('sys.stdout', new=io.StringIO()) as test_output:
+            self.linked_list.print_list()
+            self.assertEqual(test_output.getvalue(), "10\n")
