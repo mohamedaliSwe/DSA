@@ -72,3 +72,51 @@ class TestLinkedList(TestCase):
         self.assertEqual(self.empty_linked_list.head.next.value, 65)
         self.assertEqual(self.empty_linked_list.tail.value, 30)
         self.assertEqual(self.empty_linked_list.length, 3)
+
+    def test_pop_with_one_node(self):
+        self.empty_linked_list.append(50)
+        self.assertEqual(self.empty_linked_list.head.value, 50)
+        self.assertEqual(self.empty_linked_list.tail.value, 50)
+        self.assertEqual(self.empty_linked_list.length, 1)
+
+        self.empty_linked_list.pop()
+        self.assertIsNone(self.empty_linked_list.head)
+        self.assertIsNone(self.empty_linked_list.tail)
+        self.assertEqual(self.empty_linked_list.length, 0)
+
+    def test_pop_with_multiple_nodes(self):
+        self.linked_list.append(20)
+        self.linked_list.append(30)
+        self.assertEqual(self.linked_list.length, 3)
+        self.assertEqual(self.linked_list.tail.value, 30)
+
+        self.linked_list.pop()
+        self.assertEqual(self.linked_list.tail.value, 20)
+        self.assertEqual(self.linked_list.length, 2)
+
+    def test_pop_empty_list(self):
+        result = self.empty_linked_list.pop()
+        self.assertIsNone(result)
+        self.assertIsNone(self.empty_linked_list.head)
+        self.assertIsNone(self.empty_linked_list.tail)
+        self.assertEqual(self.empty_linked_list.length, 0)
+
+    def test_pop_all_nodes(self):
+        values = [5, 15, 25]
+        for val in values:
+            self.empty_linked_list.append(val)
+
+        self.assertEqual(self.empty_linked_list.length, 3)
+
+        self.empty_linked_list.pop()
+        self.assertEqual(self.empty_linked_list.length, 2)
+        self.assertEqual(self.empty_linked_list.tail.value, 15)
+
+        self.empty_linked_list.pop()
+        self.assertEqual(self.empty_linked_list.length, 1)
+        self.assertEqual(self.empty_linked_list.tail.value, 5)
+
+        self.empty_linked_list.pop()
+        self.assertEqual(self.empty_linked_list.length, 0)
+        self.assertIsNone(self.empty_linked_list.head)
+        self.assertIsNone(self.empty_linked_list.tail)
