@@ -24,6 +24,7 @@ class TestNode(TestCase):
 class TestLinkedList(TestCase):
     """Tests the Linked List class"""
     def setUp(self):
+        self.empty_linked_list = LinkedList()
         self.linked_list = LinkedList(10)
 
     def test_linkedlist_creation(self):
@@ -44,3 +45,30 @@ class TestLinkedList(TestCase):
         with patch('sys.stdout', new=io.StringIO()) as test_output:
             self.linked_list.print_list()
             self.assertEqual(test_output.getvalue(), "10\n")
+
+    def test_append_empty(self):
+        self.assertIsNone(self.empty_linked_list.head)
+        self.assertIsNone(self.empty_linked_list.tail)
+        self.assertEqual(self.empty_linked_list.length, 0)
+
+        self.empty_linked_list.append(40)
+        self.assertEqual(self.empty_linked_list.head.value, 40)
+        self.assertEqual(self.empty_linked_list.tail.value, 40)
+        self.assertEqual(self.empty_linked_list.length, 1)
+
+    def test_append_non_empty(self):
+        self.linked_list.append(40)
+        self.assertEqual(self.linked_list.head.next.value, 40)
+        self.assertEqual(self.linked_list.tail.value, 40)
+        self.assertEqual(self.linked_list.length, 2)
+
+    def test_append_multiple(self):
+        nodes_list = [80, 65, 30]
+
+        for value in nodes_list:
+            self.empty_linked_list.append(value)
+
+        self.assertEqual(self.empty_linked_list.head.value, 80)
+        self.assertEqual(self.empty_linked_list.head.next.value, 65)
+        self.assertEqual(self.empty_linked_list.tail.value, 30)
+        self.assertEqual(self.empty_linked_list.length, 3)
